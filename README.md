@@ -1,8 +1,8 @@
 # WiFry
 
-WiFry is a Raspberry Pi-based network impairment appliance for testing and diagnosing IP video devices such as STBs. In production, a single FastAPI service serves both the API and the built React frontend on port `8080`, while the Pi also manages the WiFi AP, DHCP/DNS, captures, and related diagnostics.
+One of the more frustrating things about working in IP video delivery is how well a set-top box can behave in the lab. The picture keeps freezing in someone's living room. You bring the same box in for testing and it works perfectly.
 
-This README is the onboarding entrypoint for the repo. It favors the current code and scripts over older assumptions.
+I built WiFry so I could make the network misbehave on purpose. It runs on a Raspberry Pi and lets me dial in packet loss, delay, and jitter, then watch how the set-top box (STB) responds. When the picture freezes, I can share the packet capture, device logs, and screenshots from that same test.
 
 ## What Is Supported Today
 
@@ -20,7 +20,8 @@ This README is the onboarding entrypoint for the repo. It favors the current cod
 ## Runtime Truth
 
 - Production UI and API are served by `wifry-backend` on port `8080`
-- The built frontend lives in `frontend/dist` and is served by FastAPI
+- A single FastAPI service handles the API and serves the React frontend from `frontend/dist`
+- The Pi also manages the Wi-Fi access point, DHCP, DNS, and packet capture
 - Local frontend development still uses the Vite dev server on port `3000`
 - There is no separate `wifry-frontend` systemd service in the current runtime model
 
